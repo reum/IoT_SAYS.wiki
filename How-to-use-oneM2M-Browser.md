@@ -1,9 +1,3 @@
-# How to use oneM2M Browser
-
-If you want to check our resource tree, try to use Onem2m browser which shows 
-
-
-
 # What is this?
 
 Check https://github.com/IoTKETI/oneM2MBrowser
