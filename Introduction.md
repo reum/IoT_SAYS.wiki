@@ -4,6 +4,8 @@ Our project provides an **IoT based Smoke Map** for Sejong University campus.
 ### What It Does
 * Detect smoke outside smoking zones.
 * If smoke is detected, provide sound alert.
+* Show the density of smoke on campus map.
+* Provide access to the map through a mobile app.
 
 ### Our Aim
 * Increase awareness about smoking only in smoking zones
