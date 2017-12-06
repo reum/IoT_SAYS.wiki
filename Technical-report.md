@@ -40,7 +40,6 @@ Our project aims to provide an IoT based smoke map for Sejong University Campus.
 ## Schedule Management
 
 Work Distribution
-
 | Areum Lee     | Project managem ent, SW  design, Embedded device connections,      Documentation |
 | ------------- | ---------------------------------------- |
 | Seongwon Hyun | Server development,  Client development  |
@@ -49,6 +48,7 @@ Work Distribution
 WBS
 
 ![image](https://user-images.githubusercontent.com/14085555/33664857-65c272aa-dad8-11e7-9796-28b45e286ae2.png)
+<img src="https://user-images.githubusercontent.com/14085555/33664857-65c272aa-dad8-11e7-9796-28b45e286ae2.png">
 
 ## Collaboration Tools
 
