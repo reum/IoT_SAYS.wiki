@@ -29,8 +29,7 @@ Our project aims to provide an IoT based smoke map for Sejong University Campus.
 |   ![image](https://user-images.githubusercontent.com/14085555/33664937-9f1d2a04-dad8-11e7-9d19-7d7d66c5b3ec.png)   | **Areum Lee**, Department of Computer and Information Security @ Sejong University |
 | ---- | ---------------------------------------- |
 |    ![image](https://user-images.githubusercontent.com/14085555/33664948-a2f16424-dad8-11e7-81d4-623d65b732de.png)  | **Seongwon Hyun**,  Department of Computer and Information Security @ Sejong University |
-|  ![image](https://user-images.githubusercontent.com/14085555/33664975-b4c6a362-dad8-11e7-971f-30cf1542ba2f.png)
-    | **Seok Yoon**,  Department of Physics @ Sejong University |
+|   ![image](https://user-images.githubusercontent.com/14085555/33664975-b4c6a362-dad8-11e7-971f-30cf1542ba2f.png)   | **Seok Yoon**,  Department of Physics @ Sejong University |
 
 
 
@@ -448,14 +447,10 @@ exit 0
 
 This script has three commands. 
 
-1.     Run SSH server
-
-
-2.     Deactivate the Buzzer
-       * When we power up the RaspberryPi, the buzzer sounds an alarm. So, we made a script for disabling it when theRaspberry Pi is booted.
-
-
-3.     Execute Smoke Detector
+1. Run SSH server
+2. Deactivate the Buzzer
+    * When we power up the RaspberryPi, the buzzer sounds an alarm. So, we made a script for disabling it when the Raspberry Pi is booted.
+3. Execute Smoke Detector
 
 If we configure these three scripts to runright after booting, we can manage the Raspberry Pi anywhere and anytime. Also,the script will automatically run even after reboot.
 
