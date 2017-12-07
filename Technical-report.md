@@ -8,7 +8,15 @@ Our project aims to provide an IoT based smoke map for Sejong University Campus.
 
 
 
+## Motivation
+
+Complaints about smokers who smoke outside of smoking zones have been ever existing within the campus. Many efforts were made to solve this problem, but they were unsuccessful. To tackle this problem, we decided to suggest a new solution.
+
+
+
 ## Goals
+
+To develop a successful smoke map service, we set the following goals:
 
 * Detect smoke in non-smoking areas. 
 * If smoke is detected, alert the smoker via buzzer.  
@@ -17,19 +25,26 @@ Our project aims to provide an IoT based smoke map for Sejong University Campus.
 
 
 
-## Suggested Uses
 
-* For providing the most smoke-free route in the campus
-* For non-smoking campaigns
+## Challenges
 
+There were several challenges during this project:
 
+* oneM2M had to be studied from scratch:
 
-## Team members
+  None of the team members had experience with oneM2M
 
-|   ![image](https://user-images.githubusercontent.com/14085555/33664937-9f1d2a04-dad8-11e7-9d19-7d7d66c5b3ec.png)   | **[Areum Lee](https://github.com/reum)**, Department of Computer and Information Security @ Sejong University |
-| ---- | ---------------------------------------- |
-|    ![image](https://user-images.githubusercontent.com/14085555/33664948-a2f16424-dad8-11e7-81d4-623d65b732de.png)  | **[Seongwon Hyun](https://github.com/sweetchipsw)**,  Department of Computer and Information Security @ Sejong University |
-|   ![image](https://user-images.githubusercontent.com/14085555/33664975-b4c6a362-dad8-11e7-971f-30cf1542ba2f.png)   | **[Seok Yoon](https://github.com/rifjvn07)**,  Department of Physics @ Sejong University |
+* Late arrival of devices:
+
+  We could not start a lot of tasks until we received the required devices.
+
+* No one had experience with sensor and actuators
+
+* Mobius server setting was difficult due to a lot of dependencies
+
+* One our members left the team when we were 1 month into the project:
+
+  So, we were a team of 3 members when others had 4-6 members.
 
 
 
@@ -99,7 +114,7 @@ The architecture is shown in Fig.2.
 
 ## Resource Structure
 
-The final resource structure is as follows :
+The final resource structure is as shown in figure 3. We presumed that our service will not run on an independent server just for our service, but on a common platform for various other IoT services. For this reason, we created a separate AE node named ADN-AE-SAYS. This would make management and addition of IoT services easier on the Mobius server.
 ![image](https://user-images.githubusercontent.com/14085555/33664994-c931282c-dad8-11e7-8081-69cc888dad46.png)
 
 
@@ -130,7 +145,7 @@ Call flows regarding the registration phasedepicted in figure 4 are ordered as f
 
 1. Raspberry Pi (Container) registers into oneM2M serviceplatform(IN-CSE)
 2. Smartphone application (ADN-AE) registers into oneM2M serviceplatform(IN-CSE)
-![image](https://user-images.githubusercontent.com/14085555/33664999-ccd8b4a4-dad8-11e7-942b-5023cb13ff49.png)
+  ![image](https://user-images.githubusercontent.com/14085555/33664999-ccd8b4a4-dad8-11e7-942b-5023cb13ff49.png)
 
 
 ### Initial Resource Creation
@@ -145,15 +160,20 @@ After registration, it is necessary tocreate container resource for each Raspber
 
 ### Sensor data post
 
-Raspberry Pi container sends sensor data to oneM2M service platform(IN-CSE).
+The sensor has to send ppm data to the server, so that it can be accessed by the smartphone application. So, the Raspberry Pi container sends sensor data to oneM2M service platform(IN-CSE).
 ![image](https://user-images.githubusercontent.com/14085555/33665013-d4bfd6e8-dad8-11e7-85a6-625757048793.png)
 
-
 ### Discovery and retrieval
-![image](https://user-images.githubusercontent.com/14085555/33665025-da5899e6-dad8-11e7-8265-54edd67779ad.png)
+
+The smartphone application needs ppm data so that it can show the changes in smoke concentration. For this, the application retrieves data every 5 seconds from the server. Call flows regarding the discovery and retrieval depicted in figure 7 are ordered as follows:
+
+1.	The smartphone application(ADN-AE) sends a request to oneM2M service platform(IN-CSE).
+2.	oneM2M service platform(IN-CSE) sends the ppm as a response to the Smartphone App(ADN-AE).
+
+![image](https://user-images.githubusercontent.com/14085555/33725496-a360d9fc-dbb5-11e7-8451-d4eb18a592b5.png)
 
 
-# Development
+# Implementation
 
 
 
@@ -181,7 +201,23 @@ After verifying the proper functioning of the Mobius server, we built a resource
 
 
 
-## Node device
+Example (AE resource creation) :
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<m2m:ae mlns:m2m="http://www.onem2m.org/xml/protocols" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" rn="SaysNode">
+<api>0.2.481.2.0001.001.000111</api>
+<lbl>key1 key2</lbl>
+<rr>true</rr>
+</m2m:ae>
+
+```
+
+
+
+
+
+## Node Device Setup
 
 
 
@@ -219,7 +255,7 @@ First, before connecting the devices, connect a breadboard to the VSS and GND pi
 
 Refer to the following schematic diagram:
 
-
+![image](https://user-images.githubusercontent.com/14085555/33725494-9ebc6ff6-dbb5-11e7-8f9c-3f0b60cf87d7.png)
 
 ##### Sensor connection
 
@@ -233,7 +269,7 @@ Refer to the following schematic diagram:
 
 ![image](https://user-images.githubusercontent.com/14085555/33665096-1ba39dd8-dad9-11e7-8cb1-7ba71fd6f5e1.png)
 
-## Programming
+## Node Device Programming
 
 Sources can be found here: https://github.com/reum/IoT_SAYS/tree/master/RaspberryPi
 
@@ -244,7 +280,9 @@ Before connecting the Sensor and Buzzer, the GPIO feature on Raspbian OS should 
 ### Sensor programming
 
 To receive the data from sensor(MQ-2) and analog converter(MCP3002), we used an example code from internet.
+
 https://github.com/hackabletype/37-SensorsCode/blob/master/raspberrypi/ldr/botbook_mcp3002.py
+
 This is an example code for receiving the data from sensor and analog converter by using botbook_mcp3002 module.
 
 ```python
@@ -259,6 +297,7 @@ return smokeLevel
 ### Buzzer programming
 
 We enable the buzzer to detect the smoke or gas while Raspberry Pi is running. We found an example code for active buzzer here: https://www.sunfounder.com/learn/sensor-kit-v2-0-for-raspberry-pi-b-plus/lesson-10-buzzer-module-sensor-kit-v2-0-for-b-plus.html
+
 We wrote our buzzer enabling code by referring to the above example code. When we run the script, we enter the amount of time for the buzzer to stay active, and the buzzer will be enabled for that much of time.
 
 ```python
@@ -327,8 +366,6 @@ Cache-Control: no-cache
 <con> 0 ppm</con>
 </m2m:cin>
 ```
-
-
 
 A new ContentsInstace can be created by utilizing the above information and sending a POST method to the url of a sensor (ex. http://says.zeroday.me:7579/Mobius/SaysNode/Zone1/Sensor )
 
@@ -481,8 +518,9 @@ The title scene appears when the app is run
 
 ![image](https://user-images.githubusercontent.com/14085555/33665112-24a158f8-dad9-11e7-8110-5f8cf4b9221a.png)
 
-
 ##### Compus map
+
+![image](https://user-images.githubusercontent.com/14085555/33698983-8deefe62-db53-11e7-8616-37d133a44402.png)
 
 The campus map is divided into 14 sections. We activated six sections – Gwanggaeto Building, Chapel, Yulgok-gwan, Yongduk-gwan, Student Union Building, and Library. Remaining sections can be activated later on.
 
@@ -492,7 +530,9 @@ The application gets ppm data from the server every 5 seconds, and immediately r
 
 By touching the menu icon, we can see the list of activated sections. Touching each button will move to each Section Scene
 
+![image](https://user-images.githubusercontent.com/14085555/33698984-9027369a-db53-11e7-8101-0171e8f86029.png)
 
+![image](https://user-images.githubusercontent.com/14085555/33698986-93018e06-db53-11e7-9a1c-328431e11dad.png)
 
 ### Programming
 
@@ -500,30 +540,105 @@ By touching the menu icon, we can see the list of activated sections. Touching e
 
 WWWForm Request was used to get data from the server. Update() function requests for data from the Mobius server every 5 seconds, and receives it in JSON format. Then, the ppm data is parsed and stored. This stored data is constantly updated within the application.
 
+```csharp
+    // GET Request 
+    public WWW GetData(string url)
+    {
+        Dictionary<string, string> headers = new Dictionary<string, string>();
+        headers.Add("Accept", "application/json");
+        headers.Add("X-M2M-RI", "12345");
+        headers.Add("X-M2M-Origin", "0.2.481.1.21160310105204806");
+        headers.Add("Content-Type", "application/vnd.onem2m-res+json; ty=4");
+        headers.Add("Cache-Control", "no-cache");
+        Debug.Log("URL : " + Url);
+        WWW www = new WWW(url, null, headers);
+        StartCoroutine("dataEnumerator", www);
+        return www;
+
+    }
+    IEnumerator dataEnumerator(WWW www)
+    {
+        yield return www;
+
+        if (www.error == null)
+        {
+            Debug.Log("Data Submitted");
+            Debug.Log("www Result: " + www.text);
+            ProcessPlayer(www.text);
+        }
+        else
+        {
+            Debug.Log(www.error);
+        }
+    }
+```
+
 
 
 ##### ppm concentration display
 
 Depending on the value of ppm, the color is set to red, yellow, or green. The color will be red if the value exceeds 150, yellow if it is in the range of 70 and 150, and green if is equal or below 70.
 
+```csharp
+    void CheckPPM()
+    {
+        if (ras_1_ppm >= 150)
+        {
+            render.color = new Color32(220, 10, 10, 150);
+        }
+        else if (ras_1_ppm < 150 && ras_1_ppm >= 70)
+        {
+            render.color = new Color32(200, 220, 10, 150);
+        }
+        else
+        {
+            render.color = new Color32(90, 220, 40, 150);
+        }
+    }
+
+```
+
 
 
 # Final Test
 
-TODO
+The smoke map service functioned successfully, as described as follows:
+
+* The resource tree along with the changes in content instance values were constantly being updated, which could be checked through oneM2M browser.
+* The smartphone application retrieved data from the Mobius server and showed the changes in ppm concentration by changing color on the campus map.
+* When the ppm value exceeded 150, the buzzer connected to the Raspberry Pi sound an alarm to alert the smoker.
+
+Our demo can be seen here: 
+
+* [OneM2M browser simulation](https://youtu.be/VNwNnEyy9j8)
+* [Smartphone application demo](https://youtu.be/boSJJ2guOQg)
+* [Smoke detector demo](https://youtu.be/K52YeXZetFs)
+* [Full simulation demo](https://youtu.be/rhAgO2TkC5c)
+
+![image](https://user-images.githubusercontent.com/14085555/33725765-791e2cfc-dbb6-11e7-8a9e-6fdd1cd2ad88.png)
+
+# Future Work
+
+Ideas for further improvement are as follows:
+
+* Make more Raspberry Pi nodes around the campus to get a more accurate smoke map.
+* Implement function to provide the most smoke-free route in the campus.
+* Implement function to export collected data as csv, excel, etc so that it can be used for various purposes such as non-smoking campaigns.
 
 
 
-# References
-
-TODO
 
 
 
 
 
 
+## Team members
 
+| ![image](https://user-images.githubusercontent.com/14085555/33664937-9f1d2a04-dad8-11e7-9d19-7d7d66c5b3ec.png) | **[Areum Lee](https://github.com/reum)**, Department of Computer and Information Security @ Sejong University |
+| ---------------------------------------- | ---------------------------------------- |
+| ![image](https://user-images.githubusercontent.com/14085555/33664948-a2f16424-dad8-11e7-81d4-623d65b732de.png) | **[Seongwon Hyun](https://github.com/sweetchipsw)**,  Department of Computer and Information Security @ Sejong University |
+| ![image](https://user-images.githubusercontent.com/14085555/33664975-b4c6a362-dad8-11e7-971f-30cf1542ba2f.png) | **[Seok Yoon](https://github.com/rifjvn07)**,  Department of Physics @ Sejong University |
 
 
 
