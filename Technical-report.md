@@ -26,10 +26,10 @@ Our project aims to provide an IoT based smoke map for Sejong University Campus.
 
 ## Team members
 
-|   ![image](https://user-images.githubusercontent.com/14085555/33664937-9f1d2a04-dad8-11e7-9d19-7d7d66c5b3ec.png)   | **Areum Lee**, Department of Computer and Information Security @ Sejong University |
+|   ![image](https://user-images.githubusercontent.com/14085555/33664937-9f1d2a04-dad8-11e7-9d19-7d7d66c5b3ec.png)   | **[Areum Lee](https://github.com/reum)**, Department of Computer and Information Security @ Sejong University |
 | ---- | ---------------------------------------- |
-|    ![image](https://user-images.githubusercontent.com/14085555/33664948-a2f16424-dad8-11e7-81d4-623d65b732de.png)  | **Seongwon Hyun**,  Department of Computer and Information Security @ Sejong University |
-|   ![image](https://user-images.githubusercontent.com/14085555/33664975-b4c6a362-dad8-11e7-971f-30cf1542ba2f.png)   | **Seok Yoon**,  Department of Physics @ Sejong University |
+|    ![image](https://user-images.githubusercontent.com/14085555/33664948-a2f16424-dad8-11e7-81d4-623d65b732de.png)  | **[Seongwon Hyun](https://github.com/sweetchipsw)**,  Department of Computer and Information Security @ Sejong University |
+|   ![image](https://user-images.githubusercontent.com/14085555/33664975-b4c6a362-dad8-11e7-971f-30cf1542ba2f.png)   | **[Seok Yoon](https://github.com/rifjvn07)**,  Department of Physics @ Sejong University |
 
 
 
