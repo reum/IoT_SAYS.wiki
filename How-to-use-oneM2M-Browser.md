@@ -16,7 +16,7 @@ Check https://github.com/IoTKETI/oneM2MBrowser
 # How to connect to says server
 
 1. Execute oneM2M Browser
-2. Connect to `http://says.zeroday.me:7579/Mobius/pi_1`
+2. Connect to `http://says.zeroday.me:7579/Mobius/SaysNode`
 3. Done!
 
 
